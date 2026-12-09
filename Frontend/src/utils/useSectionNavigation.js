@@ -1,0 +1,2 @@
+/*src/hooks/useSectionNavigation.js — hook, który połączy kliknięcie w Navbar ze zmianą adresu w przeglądarce 
+(np. na /oferta) oraz zjazdem do sekcji (a także zadziała, gdy ktoś wejdzie bezpośrednio z linku localhost:5174/oferta). */

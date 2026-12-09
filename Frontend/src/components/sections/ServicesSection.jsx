@@ -1,4 +1,6 @@
-export default function CzymSieZajmujemy() {
+import SectionHeader from '../ui/SectionHeader'
+
+export default function ServicesSection() {
   return (
     <>
       {/* Górne nagłówki */}
@@ -14,25 +16,13 @@ export default function CzymSieZajmujemy() {
 
       <section className="bg-[#0b0e14] text-white py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          
-          {/* Opis Sekcji */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs font-semibold text-blue-500 uppercase tracking-widest mb-3">
-              Co robimy
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-5">
-              Proste zasady, dopracowany efekt
-            </h2>
-            <p className="text-base text-gray-400 leading-relaxed">
-              Nie używamy ciężkich, przeładowanych kreatorów. Pisząc kod ręcznie, 
-              zapewniamy szybkość i pełną kontrolę nad stroną.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="Co robimy"
+            title="Proste zasady, dopracowany efekt"
+            description="Nie używamy ciężkich, przeładowanych kreatorów. Pisząc kod ręcznie, zapewniamy szybkość i pełną kontrolę nad stroną."
+          />
 
-          {/*karty*/}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/*1*/}
             <div className="bg-[#11151f] border border-gray-800/80 rounded-2xl p-8 text-left hover:border-gray-700 transition-colors">
               <p className="text-xs font-mono text-blue-500 uppercase tracking-wider mb-4">
                 01 / DESIGN
@@ -41,12 +31,11 @@ export default function CzymSieZajmujemy() {
                 Nowoczesny wygląd
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Projektujemy czytelne interfejsy dopasowane do branży klienta, 
+                Projektujemy czytelne interfejsy dopasowane do branży klienta,
                 które budują zaufanie od pierwszych sekund.
               </p>
             </div>
 
-            {/*2*/}
             <div className="bg-[#11151f] border border-gray-800/80 rounded-2xl p-8 text-left hover:border-gray-700 transition-colors">
               <p className="text-xs font-mono text-blue-500 uppercase tracking-wider mb-4">
                 02 / DEVELOPMENT
@@ -55,12 +44,11 @@ export default function CzymSieZajmujemy() {
                 Czysty, szybki kod
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Strony pisane od podstaw ładują się błyskawicznie na komputerach 
+                Strony pisane od podstaw ładują się błyskawicznie na komputerach
                 i smartfonach, bez zbędnych skryptów.
               </p>
             </div>
 
-            {/*3*/}
             <div className="bg-[#11151f] border border-gray-800/80 rounded-2xl p-8 text-left hover:border-gray-700 transition-colors">
               <p className="text-xs font-mono text-blue-500 uppercase tracking-wider mb-4">
                 03 / WDROŻENIE
@@ -69,14 +57,13 @@ export default function CzymSieZajmujemy() {
                 Kompleksowa opieka
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Pomagamy w wyborze domeny, konfiguracji hostingu, certyfikatu SSL 
+                Pomagamy w wyborze domeny, konfiguracji hostingu, certyfikatu SSL
                 oraz podstawowej optymalizacji SEO.
               </p>
             </div>
-
           </div>
         </div>
       </section>
     </>
-  );
+  )
 }
