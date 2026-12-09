@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Pułapka na złośliwe boty (żaden człowiek tu nie wejdzie)
+Disallow: /api/bot-trap
