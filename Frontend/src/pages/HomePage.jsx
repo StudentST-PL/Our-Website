@@ -1,6 +1,5 @@
 import HeroSection from '../components/sections/HeroSection'
-import ServicesSection from '../components/sections/ServicesSection'
-import PortfolioSection from '../components/sections/PortfolioSection'
+import WorkShowcaseSection from '../components/sections/WorkShowcaseSection'
 import ProcessSection from '../components/sections/ProcessSection'
 import PricingSection from '../components/sections/PricingSection'
 import ContactSection from '../components/sections/ContactSection'
@@ -9,8 +8,7 @@ export default function HomePage() {
   return (
     <main>
       <HeroSection />
-      <ServicesSection />
-      <PortfolioSection />
+      <WorkShowcaseSection />
       <ProcessSection />
       <PricingSection />
       <ContactSection />
