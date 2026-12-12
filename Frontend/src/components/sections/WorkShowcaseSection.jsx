@@ -67,9 +67,9 @@ export default function WorkShowcaseSection() {
     <section id="oferta" className="bg-[#0b0e14] text-white py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <SectionHeader
-            eyebrow="CO ROBIMY & PORTFOLIO"
+            eyebrow="Realizacje"
             title="Proste zasady, dopracowany efekt"
-            description="Od czystego kodu po gotową witrynę — zobacz, jak pracujemy i co tworzymy."
+            description="Od czystego kodu po gotową witrynę — dowiedz się wiecej na temat naszych projektów."
           />
 
           {/* Główna siatka Bento */}
