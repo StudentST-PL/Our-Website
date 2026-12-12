@@ -2,8 +2,8 @@ import Button from './Button'
 
 export default function PricingCard({ plan }) {
   const cardClasses = plan.featured
-    ? 'relative bg-[#11151f] border-2 border-blue-500 rounded-2xl p-6 flex flex-col justify-between shadow-[0_0_30px_rgba(59,130,246,0.15)]'
-    : 'bg-[#11151f] border border-gray-800/80 rounded-2xl p-6 flex flex-col justify-between hover:border-gray-700 transition-colors'
+    ? 'relative bg-[#11151f] border-2 border-blue-500 rounded-2xl p-6 flex flex-col justify-between shadow-[0_0_30px_rgba(59,130,246,0.15)] hover:shadow-[0_0_20px_rgba(59,130,246,0.75),inset_0_0_12px_rgba(59,130,246,0.25)] transition-all duration-300'
+    : 'bg-[#11151f] border border-gray-800/80 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-500/60 hover:shadow-[0_0_15px_rgba(59,130,246,0.7),inset_0_0_12px_rgba(59,130,246,0.2)] transition-all duration-300'
 
   return (
     <div className={cardClasses}>

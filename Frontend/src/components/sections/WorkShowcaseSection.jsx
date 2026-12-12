@@ -217,7 +217,7 @@ export default function WorkShowcaseSection() {
                   key={pillar.id}
                   className={`relative ${stepOffsets[index] || ''}`}
                 >
-                  <div className="bg-[#11151f] border border-gray-800/80 rounded-xl p-5 text-left hover:border-blue-500/40 transition-colors">
+                  <div className="bg-[#11151f] border border-gray-800/80 rounded-xl p-5 text-left hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all duration-300">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <p className="text-[11px] font-mono text-blue-500 uppercase tracking-wider">
                         {pillar.step}

@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+@import "tailwindcss";
+
+
+/*Pulsowanie paska Tehnologii*/
+@theme {
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.25), inset 0 0 8px rgba(59, 130, 246, 0.1);
+    }
+    50% {
+      border-color: rgba(59, 130, 246, 0.85);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.75), inset 0 0 16px rgba(59, 130, 246, 0.35);
+    }
+  }
+}

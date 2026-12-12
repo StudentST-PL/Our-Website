@@ -4,7 +4,7 @@ export default function ProjectCard({ project, onStartProject }) {
   if (!project) return null
 
   return (
-    <article className="bg-[#11151f] border border-gray-800/80 rounded-2xl p-6 sm:p-8 text-left hover:border-gray-700 transition-colors flex flex-col justify-between h-full">
+    <article className="bg-[#11151f] border border-gray-800/80 rounded-2xl p-6 sm:p-8 text-left hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-colors flex flex-col justify-between h-full">
       <div>
         {/* Odznaka wyróżnionego projektu */}
         {project.badge && (
@@ -64,7 +64,7 @@ export default function ProjectCard({ project, onStartProject }) {
             {project.metrics?.map((metric) => (
               <div
                 key={metric.title}
-                className="bg-[#0b0e14] border border-gray-800/80 rounded-xl p-3.5 hover:border-blue-500/60   hover:shadow-[0_0_35px_rgba(59,130,246,0.8)]  transition-all"
+                className="bg-[#0b0e14] border border-gray-800/80 rounded-xl p-3.5 hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)]  transition-all"
               >
                 <p className="text-sm font-bold text-white mb-0.5">
                   {metric.title}
