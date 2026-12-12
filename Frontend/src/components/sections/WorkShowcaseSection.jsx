@@ -1,50 +1,7 @@
-import { useState } from 'react'
 import SectionHeader from '../ui/SectionHeader'
 import FeaturedProjectCard from '../ui/FeaturedProjectCard'
-import { techStack, servicePillars } from '../../data/services'
+import { servicePillars } from '../../data/services'
 import { projects } from '../../data/projects'
-
-const TECH_INFO = {
-  JavaScript: {
-    version: 'ES2023+ (Modern JS)',
-    badge: 'Logika i interaktywność',
-    accentColor: 'text-yellow-400',
-    borderColor: 'border-yellow-500/30',
-    description:
-      'Fundament nowoczesnych aplikacji webowych. Odpowiada za płynną interakcję na stronie, walidację formularzy w czasie rzeczywistym, komunikację z serwerem (API) oraz dynamiczne animacje bez przeładowywania widoku.',
-    highlights: [
-      'Czysty, nowoczesny standard ES2023+ zapewniający wysoką wydajność',
-      'Bezpieczna obsługa formularzy i walidacji po stronie przeglądarki oraz serwera (Node.js)',
-      'Pełna kompatybilność ze wszystkimi nowoczesnymi przeglądarkami',
-    ],
-  },
-  React: {
-    version: 'React 18 / 19 + Vite',
-    badge: 'Architektura interfejsu',
-    accentColor: 'text-cyan-400',
-    borderColor: 'border-cyan-500/30',
-    description:
-      'Biblioteka stworzona przez Meta, na której opierają się największe platformy internetowe. Pozwala nam budować strony jako zestaw szybkich, niezależnych komponentów, co gwarantuje błyskawiczne działanie i łatwą rozbudowę w przyszłości.',
-    highlights: [
-      'Błyskawiczne ładowanie i płynne przejścia między sekcjami (SPA / Vite)',
-      'Modułowa budowa ułatwiająca późniejsze dodawanie nowych podstron i funkcji',
-      'Wysoka stabilność i wsparcie najpopularniejszego ekosystemu frontendowego',
-    ],
-  },
-  Tailwind: {
-    version: 'Tailwind CSS v4',
-    badge: 'Design i responsywność',
-    accentColor: 'text-blue-400',
-    borderColor: 'border-blue-500/30',
-    description:
-      'Nowoczesny framework CSS typu utility-first, dzięki któremu projektujemy w 100% unikalne interfejsy bez ciężkich, gotowych szablonów. Pozwala precyzyjnie dopracować każdy detal wizualny, animacje oraz idealne dopasowanie do ekranów telefonów.',
-    highlights: [
-      'Perfekcyjna responsywność (RWD) na smartfonach, tabletach i monitorach 4K',
-      'Minimalny rozmiar plików stylów przekładający się na świetne wyniki Google PageSpeed',
-      'Spójny system kolorów, typografii i efektów wizualnych w całym projekcie',
-    ],
-  },
-}
 
 function PillarIcon({ type }) {
   if (type === 'design') {
@@ -101,106 +58,13 @@ function PillarIcon({ type }) {
 }
 
 export default function WorkShowcaseSection() {
-  const [selectedTech, setSelectedTech] = useState(null)
-
   const featuredProject =
     projects.find((project) => project.featured) || projects[0]
 
   const stepOffsets = ['lg:mr-10', 'lg:ml-10', 'lg:mr-10']
-  const activeDetails = selectedTech ? TECH_INFO[selectedTech] : null
 
   return (
-    <>
-      {/* Interaktywny pasek technologii */}
-      <div className="bg-[#0e121a] border-y border-gray-800/60">
-        <nav aria-label="Technologie" className="py-6 px-6">
-          <div className="max-w-5xl mx-auto flex flex-wrap justify-center items-center gap-10 sm:gap-24 md:gap-40 text-gray-400 text-lg sm:text-xl font-medium">
-            {techStack.map((tech) => {
-              const isActive = selectedTech === tech
-              return (
-                <button
-                  key={tech}
-                  type="button"
-                  onClick={() =>
-                    setSelectedTech((prev) => (prev === tech ? null : tech))
-                  }
-                  aria-expanded={isActive}
-                  className={`relative flex items-center gap-2 transition-colors cursor-pointer ${
-                    isActive ? 'text-white' : 'hover:text-white'
-                  }`}
-                >
-                  <span>{tech}</span>
-                  <span
-                    className={`text-xs transition-transform duration-200 ${
-                      isActive
-                        ? `rotate-180 ${TECH_INFO[tech]?.accentColor || 'text-blue-400'}`
-                        : 'text-gray-600'
-                    }`}
-                  >
-                    ▼
-                  </span>
-
-                  {isActive && (
-                    <span className="absolute -bottom-2.5 left-0 right-0 h-[2px] rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        </nav>
-
-        {/* Rozwijana karta z wersjami i informacjami */}
-        {activeDetails && (
-          <div className="border-t border-gray-800/60 bg-[#0b0e14] py-8 px-6">
-            <div
-              className={`max-w-3xl mx-auto rounded-2xl bg-[#11151f] border ${activeDetails.borderColor} p-6 sm:p-8`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-800">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="text-xl font-bold text-white">
-                    {selectedTech}
-                  </h3>
-                  <span className="rounded-full bg-white/[0.04] border border-gray-700 px-3 py-1 text-xs font-mono text-blue-400">
-                    {activeDetails.version}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <span
-                    className={`text-xs font-medium ${activeDetails.accentColor}`}
-                  >
-                    {activeDetails.badge}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTech(null)}
-                    aria-label="Zamknij opis technologii"
-                    className="rounded-lg px-2 py-1 text-sm text-gray-400 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <p className="text-sm text-gray-300 leading-relaxed mb-5">
-                {activeDetails.description}
-              </p>
-
-              <ul className="space-y-2 text-sm text-gray-400">
-                {activeDetails.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <span className="text-blue-500 mt-0.5">✓</span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Połączona sekcja: Co robimy & Portfolio */}
-      <section id="oferta" className="bg-[#0b0e14] text-white py-24 px-6">
+    <section id="oferta" className="bg-[#0b0e14] text-white py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <SectionHeader
             eyebrow="CO ROBIMY & PORTFOLIO"
@@ -291,8 +155,7 @@ export default function WorkShowcaseSection() {
               <FeaturedProjectCard project={featuredProject} />
             </div>
           </div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
