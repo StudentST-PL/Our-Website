@@ -28,43 +28,23 @@ export default function ProjectCard({ project, onStartProject }) {
           {project.description}
         </p>
 
-        {/* Podgląd strony w ramce przeglądarki + kafelki metryk */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch mb-6">
-          {/* Mockup okna przeglądarki */}
-          <div className="xl:col-span-7 bg-[#0b0e14] border border-gray-800/80 rounded-xl overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between px-3 py-2 bg-[#161b26] border-b border-gray-800/80">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
-                <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
-              </div>
-              {project.domain && (
-                <a
-                  href={project.domain}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[11px] font-mono text-gray-400 hover:text-blue-400 transition-colors truncate max-w-[180px]"
-                >
-                  {project.domain.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                </a>
-              )}
-            </div>
-
-            <div className="relative flex-1 min-h-[190px] bg-[#0e121a] overflow-hidden">
-              <img
-                src={project.desktopImage}
-                alt={`Podgląd realizacji ${project.name}`}
-                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-              />
-            </div>
+        {/* Samo logo bez obramówki + kafelki metryk */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center mb-6">
+          {/* Wyśrodkowane logo bez ramki */}
+          <div className="xl:col-span-7 flex items-center justify-center py-6">
+            <img
+              src="/images/projects/publicjawsolar-logo.jpeg"
+              alt={`Logo ${project.name}`}
+              className="w-full max-w-[260px] sm:max-w-[300px] h-auto object-contain hover:scale-105 transition-transform duration-500"
+            />
           </div>
 
-          {/* Kafelki wyników obok podglądu */}
+          {/* Kafelki wyników obok logo */}
           <div className="xl:col-span-5 flex flex-col justify-between gap-3">
             {project.metrics?.map((metric) => (
               <div
                 key={metric.title}
-                className="bg-[#0b0e14] border border-gray-800/80 rounded-xl p-3.5 hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)]  transition-all"
+                className="bg-[#0b0e14] border border-gray-800/80 rounded-xl p-3.5 hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all"
               >
                 <p className="text-sm font-bold text-white mb-0.5">
                   {metric.title}
@@ -78,7 +58,7 @@ export default function ProjectCard({ project, onStartProject }) {
         </div>
       </div>
 
-      {/* Dolne tagi technologiczne + przycisk CTA */}
+      {/* Dolne tagi technologiczne */}
       <div>
         {project.tags?.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-6">
