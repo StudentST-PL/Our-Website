@@ -1,6 +1,6 @@
 /**
- * Custom hook zarządzający stanem formularza kontaktowego, walidacją na żywo (onBlur/onChange),
- * podpowiedziami literówek w e-mailu oraz pomiarem czasu wypełniania (time-trap).
+- Custom hook zarządzający stanem formularza kontaktowego, walidacją na żywo (onBlur/onChange),
+- podpowiedziami literówek w e-mailu oraz pomiarem czasu wypełniania (time-trap).
  */
 
 import { useState, useRef } from 'react'
@@ -10,7 +10,7 @@ import {
   validateContactForm,
   getEmailSuggestion,
 } from '../utils/validators'
-import { sendContactForm } from '../services/contactApi'
+import { sendContactForm } from '../pages/services/contactApi'
 
 const initialValues = {
   name: '',
