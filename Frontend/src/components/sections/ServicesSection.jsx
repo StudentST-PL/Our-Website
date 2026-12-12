@@ -1,18 +1,10 @@
 import SectionHeader from '../ui/SectionHeader'
+import TechStackBar from './TechStackBar'
 
 export default function ServicesSection() {
   return (
     <>
-      {/* Górne nagłówki */}
-      <nav className="bg-[#0e121a] border-y border-gray-800/60 py-7 px-6">
-        <div className="relative flex justify-center items-center">
-          <div className="flex items-center gap-80 text-gray-400 text-xl font-medium">
-            <a href="#" className="hover:text-white transition-colors">JavaScript</a>
-            <a href="#" className="hover:text-white transition-colors">React</a>
-            <a href="#" className="hover:text-white transition-colors">Tailwind</a>
-          </div>
-        </div>
-      </nav>
+      <TechStackBar />
 
       <section className="bg-[#0b0e14] text-white py-24 px-6">
         <div className="max-w-6xl mx-auto">
