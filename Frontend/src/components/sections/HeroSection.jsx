@@ -7,7 +7,10 @@ export default function HeroSection() {
   const [viewMode, setViewMode] = useState('laptop')
 
   return (
-    <section className="min-h-screen bg-[#0b0e14] text-white pt-14 sm:pt-30 pb-12 sm:pb-16 px-4 sm:px-6 overflow-x-hidden">
+    <section
+      id="hero"
+      className="min-h-screen bg-[#0b0e14] text-white pt-14 sm:pt-30 pb-12 sm:pb-16 px-4 sm:px-6 overflow-x-hidden"
+    >
       <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
         <h1 className="text-white text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 sm:mb-6">
           Projektujemy i wdrażamy strony nowej generacji

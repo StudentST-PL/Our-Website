@@ -7,6 +7,7 @@ export default function ProcessSection() {
       id="jak-dzialamy"
       className="bg-[#0b0e14] text-white py-16 sm:py-24 px-4 sm:px-6 border-t border-gray-800/60"
     >
+      <section id="wspolpraca" className="bg-[#0b0e14] text-white py-1 px-6"></section>
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Współpraca"

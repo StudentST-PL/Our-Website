@@ -22,3 +22,8 @@
     stroke-dashoffset: -100;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* dopasuj do wysokości swojego Navbaru */
+}

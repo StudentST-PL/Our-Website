@@ -16,6 +16,7 @@ export default function TechStackBar() {
 
   return (
     <section aria-label="Technologie" className="bg-[#0e121a] border-y border-gray-800/60">
+      <section id="realizacje" className="bg-[#0b0e14] text-white py-1 px-6"></section>
       {/* Pasek z przyciskami */}
       <nav className="relative overflow-hidden py-7 px-6">
         {/* Jeden płynny niebieski pasek krążący dookoła całego stackbara */}
