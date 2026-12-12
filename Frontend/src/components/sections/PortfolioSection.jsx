@@ -9,7 +9,7 @@ export default function PortfolioSection() {
           eyebrow="PORTFOLIO"
           title="Dowiedz się więcej o naszych projektach"
         />
-
+        
         {/* GŁÓWNA KARTA */}
         <div className="max-w-5xl w-full mx-auto bg-[#11151f] border border-gray-800/80 rounded-2xl p-8 md:p-10 text-left hover:border-gray-700 transition-colors grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* LEWA STRONA */}

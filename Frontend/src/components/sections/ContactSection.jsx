@@ -40,7 +40,7 @@ export default function ContactSection() {
     }`
 
   return (
-    <section id="kontakt" className="relative bg-[#0b0e14] text-white py-24 px-6 overflow-hidden">
+    <section id="kontakt" className="bg-[#0b0e14] text-white py-24 px-6">
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto">
