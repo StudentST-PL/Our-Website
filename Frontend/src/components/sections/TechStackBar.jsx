@@ -1,6 +1,6 @@
 /**
- * Interaktywny pasek technologii (JavaScript, React, Tailwind).
- * Kliknięcie w dowolną pozycję rozwija poniżej kartę ze szczegółami wersji i opisem.
+- Interaktywny pasek technologii (JavaScript, React, Tailwind).
+- Kliknięcie w dowolną pozycję rozwija poniżej kartę ze szczegółami wersji i opisem.
  */
 import { useState } from 'react'
 import { TECH_STACK } from '../../data/techStack'
@@ -17,8 +17,29 @@ export default function TechStackBar() {
   return (
     <section aria-label="Technologie" className="bg-[#0e121a] border-y border-gray-800/60">
       {/* Pasek z przyciskami */}
-      <nav className="py-7 px-6">
-        <div className="max-w-5xl mx-auto flex flex-wrap justify-center items-center gap-10 sm:gap-24 md:gap-40 text-gray-400 text-lg sm:text-xl font-medium">
+      <nav className="relative overflow-hidden py-7 px-6">
+        {/* Jeden płynny niebieski pasek krążący dookoła całego stackbara */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full"
+        >
+          <rect
+            x="2"
+            y="2"
+            width="calc(100% - 4px)"
+            height="calc(100% - 4px)"
+            rx="2"
+            fill="none"
+            stroke="#3b82f6"
+            strokeWidth="1.80"
+            pathLength="100"
+            strokeDasharray="12 88"
+            strokeLinecap="round"
+            className="animate-rect-orbit drop-shadow-[0_0_8px_rgba(59,130,246,0.9)]"
+          />
+        </svg>
+
+        <div className="relative z-10 max-w-5xl mx-auto flex flex-wrap justify-center items-center gap-10 sm:gap-24 md:gap-40 text-gray-400 text-lg sm:text-xl font-medium">
           {TECH_STACK.map((tech) => {
             const isActive = selectedId === tech.id
             return (
