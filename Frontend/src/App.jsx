@@ -47,7 +47,7 @@ function App() {
     }
 
     if (!animated) {
-      window.scrollTo(0, targetPosition)
+      window.scrollTo({ top: targetPosition, left: 0, behavior: 'instant' })
       return true
     }
 
@@ -62,7 +62,11 @@ function App() {
       const elapsed = currentTime - startTime
       const progress = Math.min(elapsed / SCROLL_DURATION, 1)
 
-      window.scrollTo(0, startPosition + distance * easeInOutCubic(progress))
+      window.scrollTo({
+        top: startPosition + distance * easeInOutCubic(progress),
+        left: 0,
+        behavior: 'instant',
+      })
 
       if (elapsed < SCROLL_DURATION) {
         frameRef.current = requestAnimationFrame(animation)
