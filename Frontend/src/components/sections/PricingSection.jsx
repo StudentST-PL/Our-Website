@@ -8,12 +8,19 @@ export default function PricingSection() {
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           eyebrow="Cennik"
-          title="Wybierz pakiet dopasowany do Twoich potrzeb"
+          title={
+            <>
+              Wybierz pakiet dopasowany{' '}
+              <span className="block">
+                do&nbsp;<span className="text-blue-400">Twoich</span> potrzeb
+              </span>
+            </>
+          }
           description="Transparentne ceny, profesjonalne wykonanie i brak ukrytych kosztów."
         />
 
         {/* SIATKA 4 PAKIETÓW CENOWYCH */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch ">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {pricingPlans.map((plan) => (
             <PricingCard key={plan.id} plan={plan} />
           ))}

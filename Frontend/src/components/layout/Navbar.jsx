@@ -1,4 +1,5 @@
 import { navLinks } from '../../data/navigation'
+import Logo from '../ui/Logo'
 
 export default function Navbar() {
   const handleSmoothScroll = (e, href) => {
@@ -41,9 +42,13 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={(e) => handleSmoothScroll(e, '#hero')}
-          className="text-xl font-bold tracking-tight text-white"
+          className="inline-flex items-center transition-opacity hover:opacity-90"
         >
-          KGI360Tech<span className="text-blue-500">.</span>
+          <Logo
+            stacked={false}
+            iconClassName="h-11 w-auto"
+            className="gap-1.5"
+          />
         </a>
 
         <div className="flex items-center gap-30 text-gray-300 text-sm font-medium">
