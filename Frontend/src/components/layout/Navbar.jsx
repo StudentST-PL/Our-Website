@@ -27,7 +27,10 @@ export default function Navbar({ activePath = '/', onNavigate }) {
         const maxScroll =
           document.documentElement.scrollHeight - window.innerHeight
         const progress =
-          maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0
+          maxScroll > 0
+            ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+            : 0
+
         // 0deg u góry (sky/blue-400) -> +20deg na dole (głębszy kobaltowy niebieski)
         nav.style.setProperty('--nav-hue', `${(progress * 20).toFixed(1)}deg`)
       }
@@ -56,10 +59,11 @@ export default function Navbar({ activePath = '/', onNavigate }) {
     onNavigate(e, toPath(href))
   }
 
-  // Opcjonalnie ukrywa zdublowany link "Kontakt", skoro masz już przycisk po prawej
+  // Ukrywa zdublowany link "Kontakt" ze środka, bo jest już przycisk po prawej
   const centerLinks = navLinks.filter(
     (link) => toPath(link.href) !== '/kontakt'
   )
+  const isContactActive = activePath === '/kontakt'
 
   return (
     <nav
@@ -110,18 +114,24 @@ export default function Navbar({ activePath = '/', onNavigate }) {
           })}
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href="/pakiety"
             onClick={(e) => handleLinkClick(e, '#pakiety')}
-            className="px-4 py-2 text-sm font-medium text-gray-100 border border-gray-700/90 rounded-lg hover:bg-blue-500/10 hover:border-blue-400/50 transition-colors"
+            className="px-3.5 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-blue-300 whitespace-nowrap transition-colors duration-300"
           >
             Wycena
           </a>
+
           <a
             href="/kontakt"
             onClick={(e) => handleLinkClick(e, '#kontakt')}
-            className="px-4 py-2 text-sm font-medium text-black bg-white rounded-lg hover:bg-gray-200 transition-colors"
+            style={{ filter: 'hue-rotate(var(--nav-hue, 0deg))' }}
+            className={`px-4 py-2 rounded-full text-sm font-medium border whitespace-nowrap transition-all duration-300 ${
+              isContactActive
+                ? 'text-white bg-blue-500/25 border-blue-300/60 shadow-[0_0_24px_rgba(56,189,248,0.35)]'
+                : 'text-sky-100 bg-blue-500/15 border-blue-400/40 shadow-[0_0_18px_rgba(59,130,246,0.2)] hover:bg-blue-500/25 hover:border-blue-300/60 hover:text-white hover:shadow-[0_0_24px_rgba(56,189,248,0.35)]'
+            }`}
           >
             Kontakt
           </a>
