@@ -68,8 +68,13 @@ export default function WorkShowcaseSection() {
         <div className="max-w-7xl mx-auto">
           <SectionHeader
             eyebrow="Realizacje"
-            title="Proste zasady, dopracowany efekt"
-            description="Od czystego kodu po gotową witrynę — dowiedz się wiecej na temat naszych projektów."
+            title={
+              <>
+                Proste zasady,{' '}
+                <span className="block text-blue-400">dopracowany efekt</span>
+              </>
+            }
+            description="Od czystego kodu po gotową witrynę — dowiedz się więcej na temat naszych projektów."
           />
 
           {/* Główna siatka Bento */}
