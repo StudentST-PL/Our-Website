@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
+import CookieBanner from './components/layout/CookieBanner'
 import HomePage from './pages/HomePage'
+import { useCookieConsent } from './hooks/useCookieConsent'
 
 const NAVBAR_OFFSET = 80
 const SCROLL_DURATION = 700 // czas zjazdu w milisekundach (0.7s)
@@ -22,6 +24,17 @@ const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
 function App() {
+  const {
+    preferences,
+    isBannerVisible,
+    isSettingsOpen,
+    acceptAll,
+    rejectOptional,
+    savePreferences,
+    toggleCategory,
+    openSettings,
+    closeSettings,
+  } = useCookieConsent()
   const [activePath, setActivePath] = useState(() =>
     normalizePath(window.location.pathname)
   )
@@ -128,7 +141,18 @@ function App() {
     <div>
       <Navbar activePath={activePath} onNavigate={handleNavigate} />
       <HomePage />
-      <Footer />
+      <Footer onOpenCookieSettings={openSettings} />
+      <CookieBanner
+        isBannerVisible={isBannerVisible}
+        isSettingsOpen={isSettingsOpen}
+        preferences={preferences}
+        onAcceptAll={acceptAll}
+        onRejectOptional={rejectOptional}
+        onSavePreferences={savePreferences}
+        onToggleCategory={toggleCategory}
+        onOpenSettings={openSettings}
+        onCloseSettings={closeSettings}
+      />
     </div>
   )
 }

@@ -10,7 +10,7 @@ import {
   validateContactForm,
   getEmailSuggestion,
 } from '../utils/validators'
-import { sendContactForm } from '../pages/services/contactApi'
+import { sendContactForm } from '../services/contactApi'
 
 const initialValues = {
   name: '',

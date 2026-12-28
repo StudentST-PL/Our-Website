@@ -1,12 +1,13 @@
 /**
- * Minimalistyczna stopka strony KGI360Tech — zachowuje oryginalny, jednolinijkowy układ
- * z dodanym przyciskiem otwierającym modal Polityki prywatności (RODO)
- * oraz płynną animacją niebieskiej poświaty przesuwającej się od krawędzi do krawędzi.
+- Minimalistyczna stopka strony KGI360Tech — zachowuje oryginalny, jednolinijkowy układ
+- z dodanym przyciskiem otwierającym modal Polityki prywatności (RODO)
+- oraz płynną animacją niebieskiej poświaty przesuwającej się od krawędzi do krawędzi.
  */
 import { useState } from 'react'
 import PrivacyPolicyModal from '../ui/PrivacyPolicyModal'
+import { COOKIE_BANNER_COPY } from '../../data/cookieConsent'
 
-export default function Footer() {
+export default function Footer({ onOpenCookieSettings }) {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false)
 
   return (
@@ -48,6 +49,16 @@ export default function Footer() {
               className="text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
             >
               Polityka prywatności
+            </button>
+
+            <span className="text-gray-700 hidden sm:inline">•</span>
+
+            <button
+              type="button"
+              onClick={onOpenCookieSettings}
+              className="text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              {COOKIE_BANNER_COPY.footerTriggerLabel}
             </button>
 
             <span className="text-gray-700 hidden sm:inline">•</span>
