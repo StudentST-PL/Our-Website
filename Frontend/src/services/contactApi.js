@@ -1,22 +1,27 @@
 /**
- * Warstwa komunikacji z backendem — wysyła zwalidowane dane formularza metodą POST na endpoint /api/contact.
+ * Warstwa komunikacji z backendem — wysyła zwalidowane dane formularza metodą POST na /api/contact.php.
  */
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const SEND_ERROR = 'Nie udało się wysłać wiadomości. Spróbuj ponownie później.'
 
 export async function sendContactForm(formData) {
-  const response = await fetch(`${API_URL}/api/contact`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(formData),
-  })
+  let response
+  let data
+  try {
+    response = await fetch('/api/contact.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    })
+    data = await response.json()
+  } catch {
+    // Brak połączenia albo odpowiedź, która nie jest JSON-em
+    throw new Error(SEND_ERROR)
+  }
 
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Wystąpił błąd podczas wysyłania wiadomości.')
+  if (!response.ok || !data?.message) {
+    throw new Error(data?.error || SEND_ERROR)
   }
 
   return data

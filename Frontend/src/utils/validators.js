@@ -7,8 +7,10 @@ export function sanitizeText(value) {
   return value.replace(/[<>]/g, '')
 }
 
-const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-const PHONE_REGEX = /^[0-9+\s()-]{9,15}$/
+// Reguły muszą być zgodne z Backend/src/validation.php
+const EMAIL_REGEX =
+  /^(?=.{1,64}@)(?!\.)(?!.*\.\.)[a-zA-Z0-9._%+-]+(?<!\.)@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/
+const PHONE_REGEX = /^\(?\+?[0-9\s()-]+$/
 
 export const ALLOWED_PACKAGES = [
   'Starter Pack (300 zł)',
@@ -45,7 +47,7 @@ const DOMAIN_TYPOS = {
 export const FORM_LIMITS = {
   name: { min: 2, max: 60 },
   email: { max: 100 },
-  phone: { min: 9, max: 15 },
+  phone: { minDigits: 9, maxDigits: 15, max: 25 },
   message: { min: 15, max: 1000 },
 }
 
@@ -62,7 +64,7 @@ export function getEmailSuggestion(email) {
 }
 
 function isFakePhoneNumber(phone) {
-  const digitsOnly = phone.replace(/\D/g, '').replace(/^48(?=\d{9}$)/, '')
+  const digitsOnly = phone.replace(/\D/g, '').replace(/^(?:00)?48(?=\d{9}$)/, '')
 
   // 1. Wszystkie cyfry takie same (np. 111111111, 222222222)
   if (/^(\d)\1+$/.test(digitsOnly)) return true
@@ -132,7 +134,13 @@ export function validateField(fieldName, values) {
       if (!trimmedPhone) {
         return 'Podaj swój numer telefonu.'
       }
-      if (!PHONE_REGEX.test(trimmedPhone)) {
+      const digitCount = trimmedPhone.replace(/\D/g, '').length
+      if (
+        !PHONE_REGEX.test(trimmedPhone) ||
+        trimmedPhone.length > FORM_LIMITS.phone.max ||
+        digitCount < FORM_LIMITS.phone.minDigits ||
+        digitCount > FORM_LIMITS.phone.maxDigits
+      ) {
         return 'Podaj poprawny numer telefonu (9–15 cyfr).'
       }
       if (isFakePhoneNumber(trimmedPhone)) {
