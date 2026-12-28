@@ -13,7 +13,8 @@ export default function HeroSection() {
     >
       <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
         <h1 className="text-white text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 sm:mb-6">
-          Projektujemy i wdrażamy strony nowej generacji
+          Projektujemy i wdrażamy
+          <span className= "block text-blue-400">strony nowej generacji</span>
         </h1>
         <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto mb-6 sm:mb-8">
           Dwóch twórców, jeden wspólny cel. Budujemy szybkie, nowoczesne strony internetowe, które pomagają rozwijać Twój biznes.

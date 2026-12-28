@@ -70,7 +70,6 @@ export const pricingPlans = [
   {
     id: 'gold',
     name: 'Gold Pack',
-    subtitle: 'Strona internetowa (nie wizytówka)',
     price: '1500 zł',
     duration: '/ 7 dni',
     description: 'Zaawansowana witryna dla wymagających',

@@ -11,7 +11,12 @@ export default function ProcessSection() {
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Współpraca"
-          title="Od pomysłu do wdrożenia - jak współpracujemy"
+          title={
+            <>
+              Od pomysłu do wdrożenia -{' '}
+              <span className="block text-blue-400">jak współpracujemy</span>
+            </>
+          }
           description="Przeprowadzimy Cię przez każdy etap krok po kroku: od pierwszej rozmowy i dopasowania projektu, aż po uruchomienie gotowej strony."
         />
 
