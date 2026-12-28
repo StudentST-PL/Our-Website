@@ -1,3 +1,5 @@
+import { jawsolarGallery, jawsolarMobileGallery } from './jawsolarGallery'
+
 export const projects = [
   {
     id: '01',
@@ -7,9 +9,9 @@ export const projects = [
     description:
       'Zaprojektowaliśmy i wdrożyliśmy od zera firmową stronę internetową dla branży odnawialnych źródeł energii. Głównym celem było przejrzyste zaprezentowanie oferty oraz uproszczenie kontaktu z doradcą.',
     domain: 'https://jawsolar.pl/',
-    desktopImage: '/images/projects/jawsolar-desktop.png',
-    mobileImage: '/images/projects/jawsolar-mobile.png',
-    tags: ['Projekt UI/UX', 'HTML / CSS / JS', 'Optymalizacja SEO'],
+    gallery: jawsolarGallery,
+    mobileGallery: jawsolarMobileGallery,
+    tags: ['Projekt UI/UX', 'React', 'JavaScript', 'Tailwind CSS', 'Optymalizacja SEO'],
     metrics: [
       {
         title: '100% RWD',

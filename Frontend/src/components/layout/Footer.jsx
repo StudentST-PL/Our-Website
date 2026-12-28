@@ -29,24 +29,24 @@ export default function Footer({ onOpenCookieSettings }) {
         }
       `}</style>
 
-      <footer className="relative bg-[#0b0e14] border-t border-gray-800/80 py-8 px-6 overflow-hidden">
+      <footer className="relative bg-[#0b0e14] border-t border-gray-800/80 py-8 px-4 sm:px-6 overflow-hidden">
         {/* Animowana niebieska linijka odbijająca się od lewej do prawej */}
         <div
           className="pointer-events-none absolute top-0 w-[320px] h-[1px] bg-gradient-to-r from-transparent via-blue-500/80 to-transparent shadow-[0_0_8px_rgba(59,130,246,0.6)] animate-footer-glow"
         />
 
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <div className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4 text-center text-sm text-gray-400">
           <p>
             © {new Date().getFullYear()}{' '}
-            <span className="font-semibold text-gray-400">KGI360Tech</span>.
+            <span className="font-semibold text-gray-300">KGI360Tech</span>.
             Wszystkie prawa zastrzeżone.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <button
               type="button"
               onClick={() => setIsPrivacyOpen(true)}
-              className="text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
+              className="min-h-11 lg:pointer-fine:min-h-0 text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
             >
               Polityka prywatności
             </button>
@@ -56,7 +56,7 @@ export default function Footer({ onOpenCookieSettings }) {
             <button
               type="button"
               onClick={onOpenCookieSettings}
-              className="text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
+              className="min-h-11 lg:pointer-fine:min-h-0 text-gray-400 hover:text-blue-400 underline underline-offset-4 transition-colors cursor-pointer"
             >
               {COOKIE_BANNER_COPY.footerTriggerLabel}
             </button>
@@ -65,7 +65,7 @@ export default function Footer({ onOpenCookieSettings }) {
 
             <p>
               Projekt i realizacja:{' '}
-              <span className="text-gray-400">KGI360Tech</span>
+              <span className="text-gray-300">KGI360Tech</span>
             </p>
           </div>
         </div>

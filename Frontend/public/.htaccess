@@ -1,0 +1,10 @@
+# Adresy sekcji (np. /kontakt) obsługuje React, więc wszystko,
+# co nie jest istniejącym plikiem lub folderem, kierujemy na index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>

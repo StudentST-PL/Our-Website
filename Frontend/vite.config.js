@@ -8,4 +8,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  // Lokalnie formularz obsługuje serwer PHP (patrz Backend/README.md)
+  server: {
+    proxy: { '/api': 'http://localhost:8000' },
+  },
 })

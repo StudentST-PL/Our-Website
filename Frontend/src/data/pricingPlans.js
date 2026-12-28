@@ -2,6 +2,7 @@ export const pricingPlans = [
   {
     id: 'starter',
     name: 'Starter Pack',
+    packageType: 'Starter Pack (300 zł)', // wartość z PACKAGE_OPTIONS w contactData.js
     subtitle: null,
     price: '300 zł',
     duration: '/ 1-2 dni',
@@ -24,6 +25,7 @@ export const pricingPlans = [
   {
     id: 'starter-plus',
     name: 'Starter Pack +',
+    packageType: 'Starter Pack + (500 zł)', // wartość z PACKAGE_OPTIONS w contactData.js
     subtitle: null,
     price: '500 zł',
     duration: '/ 3-4 dni',
@@ -47,6 +49,7 @@ export const pricingPlans = [
   {
     id: 'premium-plus',
     name: 'Premium Pack +',
+    packageType: 'Premium Pack + (800 zł)', // wartość z PACKAGE_OPTIONS w contactData.js
     subtitle: null,
     price: '800 zł',
     duration: '/ 5-6 dni',
@@ -70,6 +73,7 @@ export const pricingPlans = [
   {
     id: 'gold',
     name: 'Gold Pack',
+    packageType: 'Gold Pack (1500 zł)', // wartość z PACKAGE_OPTIONS w contactData.js
     price: '1500 zł',
     duration: '/ 7 dni',
     description: 'Zaawansowana witryna dla wymagających',

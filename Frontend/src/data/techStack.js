@@ -14,7 +14,7 @@ export const TECH_STACK = [
       'Fundament nowoczesnych aplikacji webowych. Odpowiada za płynną interakcję na stronie, walidację formularzy w czasie rzeczywistym, komunikację z serwerem (API) oraz dynamiczne animacje bez przeładowywania widoku.',
     highlights: [
       'Czysty, nowoczesny standard ES2023+ zapewniający wysoką wydajność',
-      'Bezpieczna obsługa formularzy i walidacji po stronie przeglądarki oraz serwera (Node.js)',
+      'Wygodne formularze, które od razu podpowiadają, co poprawić',
       'Pełna kompatybilność ze wszystkimi nowoczesnymi przeglądarkami',
     ],
   },

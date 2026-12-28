@@ -6,10 +6,9 @@
 import Button from '../ui/Button'
 import ContactInfoPanel from '../ui/ContactInfoPanel'
 import { PACKAGE_OPTIONS } from '../../data/contactData'
-import { useContactForm } from '../../hooks/useContactForm'
 import { FORM_LIMITS } from '../../utils/validators'
 
-export default function ContactSection() {
+export default function ContactSection({ contactForm }) {
   const {
     values,
     errors,
@@ -17,41 +16,33 @@ export default function ContactSection() {
     submitStatus,
     emailSuggestion,
     handleChange,
+    selectPackage,
     handleBlur,
     applyEmailSuggestion,
     handleSubmit,
-  } = useContactForm()
-
-  function handlePackageSelect(packageValue) {
-    handleChange({
-      target: {
-        name: 'packageType',
-        type: 'text',
-        value: packageValue,
-      },
-    })
-  }
+  } = contactForm
 
   const getInputClass = (hasError) =>
-    `w-full bg-[#0b0e14]/90 border rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 transition-all ${
+    `w-full bg-[#0b0e14]/90 border rounded-xl pl-10 pr-4 py-3 text-base lg:pointer-fine:text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 transition-all ${
       hasError
         ? 'border-red-500 ring-2 ring-red-500/20 focus:border-red-400 focus:ring-red-500/30'
         : 'border-gray-800 hover:border-gray-700 focus:border-blue-500 focus:ring-blue-500/20'
     }`
 
   return (
-    <section id="kontakt" className="bg-[#0b0e14] text-white py-24 px-6">
+    <section id="kontakt" className="relative overflow-hidden bg-[#0b0e14] text-white py-16 sm:py-24 px-4 sm:px-6">
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto">
-        <div className="bg-[#11151f]/95 backdrop-blur-sm border border-gray-800/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="bg-[#11151f]/95 backdrop-blur-sm border border-gray-800/80 rounded-3xl p-5 sm:p-10 lg:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           
           <ContactInfoPanel />
 
           <form
+            id="formularz"
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-7 flex flex-col gap-5"
+            className="min-w-0 lg:col-span-7 flex flex-col gap-5"
           >
             <input
               type="text"
@@ -80,17 +71,19 @@ export default function ContactSection() {
                     <button
                       key={pkg.value}
                       type="button"
-                      onClick={() => handlePackageSelect(pkg.value)}
-                      className={`text-left px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer ${
+                      name="packageType"
+                      onClick={() => selectPackage(pkg.value)}
+                      aria-pressed={isSelected}
+                      className={`text-left px-2 min-[360px]:px-3 sm:px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-blue-500/15 border-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.15)]'
                           : 'bg-[#0b0e14]/80 border-gray-800 text-gray-400 hover:border-gray-700 hover:text-gray-200'
                       }`}
                     >
-                      <p className="text-xs font-semibold truncate">{pkg.label}</p>
+                      <p className="text-xs font-semibold">{pkg.label}</p>
                       <p
-                        className={`text-[11px] font-mono mt-0.5 ${
-                          isSelected ? 'text-blue-400' : 'text-gray-500'
+                        className={`text-xs font-mono mt-0.5 ${
+                          isSelected ? 'text-blue-400' : 'text-gray-400'
                         }`}
                       >
                         {pkg.price}
@@ -112,7 +105,7 @@ export default function ContactSection() {
                 </label>
                 <div className="relative">
                   <svg
-                    className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -144,7 +137,7 @@ export default function ContactSection() {
                 </label>
                 <div className="relative">
                   <svg
-                    className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -178,7 +171,7 @@ export default function ContactSection() {
               </label>
               <div className="relative">
                 <svg
-                  className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -223,7 +216,7 @@ export default function ContactSection() {
                 <label htmlFor="contact-message" className="block text-xs font-semibold text-gray-300">
                   Krótki opis projektu <span className="text-blue-500">*</span>
                 </label>
-                <span className="text-[11px] font-mono text-gray-500">
+                <span className="text-xs font-mono text-gray-400">
                   {values.message.length} / {FORM_LIMITS.message.max}
                 </span>
               </div>
@@ -236,7 +229,7 @@ export default function ContactSection() {
                 onBlur={handleBlur}
                 maxLength={FORM_LIMITS.message.max}
                 placeholder="Napisz, czym zajmuje się Twoja firma, ile podstron potrzebujesz lub podeślij link do strony, która Ci się podoba..."
-                className={`w-full h-32 resize-none bg-[#0b0e14]/90 border rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full h-32 resize-none bg-[#0b0e14]/90 border rounded-xl px-4 py-3 text-base lg:pointer-fine:text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 transition-all ${
                   errors.message
                     ? 'border-red-500 ring-2 ring-red-500/20 focus:border-red-400 focus:ring-red-500/30'
                     : 'border-gray-800 hover:border-gray-700 focus:border-blue-500 focus:ring-blue-500/20'
@@ -262,9 +255,9 @@ export default function ContactSection() {
                     name="consent"
                     checked={values.consent}
                     onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 rounded border-gray-700 bg-[#0b0e14] text-blue-500 focus:ring-blue-500 shrink-0"
+                    className="mt-0.5 w-5 h-5 lg:w-4 lg:h-4 rounded border-gray-700 bg-[#0b0e14] text-blue-500 focus:ring-blue-500 shrink-0"
                   />
-                  <span className="text-[11px] text-gray-400 leading-relaxed">
+                  <span className="text-xs text-gray-400 leading-relaxed">
                     Wyrażam zgodę na przetwarzanie moich danych przez{' '}
                     <strong className="text-gray-300">KGI360Tech</strong> w celu
                     przygotowania wyceny.

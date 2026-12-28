@@ -3,7 +3,7 @@
 - podpowiedziami literówek w e-mailu oraz pomiarem czasu wypełniania (time-trap).
  */
 
-import { useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   sanitizeText,
   validateField,
@@ -22,6 +22,16 @@ const initialValues = {
   website: '', // ukryte pole pułapka na boty
 }
 
+// Kolejność pól na ekranie, od góry
+const FIELD_ORDER = ['packageType', 'name', 'phone', 'email', 'message', 'consent']
+
+function focusFirstError(form, errors) {
+  const firstInvalid = FIELD_ORDER.find((field) => errors[field])
+  const element = form.querySelector(`[name="${firstInvalid}"]`)
+  element?.focus({ preventScroll: true })
+  element?.scrollIntoView({ block: 'center' })
+}
+
 export function useContactForm() {
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
@@ -29,8 +39,12 @@ export function useContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
 
-  // Zapisujemy czas załadowania formularza (ochrona Time-trap przed botami)
-  const formLoadedAtRef = useRef(Date.now())
+  // Moment załadowania formularza (ochrona Time-trap przed botami)
+  const formLoadedAtRef = useRef(0)
+
+  useEffect(() => {
+    formLoadedAtRef.current = performance.now()
+  }, [])
 
   const emailSuggestion = getEmailSuggestion(values.email)
 
@@ -53,6 +67,13 @@ export function useContactForm() {
         [name]: fieldError,
       }))
     }
+  }
+
+  function selectPackage(packageType) {
+    setSubmitStatus(null)
+    handleChange({
+      target: { name: 'packageType', type: 'text', value: packageType },
+    })
   }
 
   function handleBlur(e) {
@@ -92,6 +113,7 @@ export function useContactForm() {
     })
 
     if (Object.keys(validationErrors).length > 0) {
+      focusFirstError(e.currentTarget, validationErrors)
       return
     }
 
@@ -99,14 +121,14 @@ export function useContactForm() {
     try {
       const payload = {
         ...values,
-        formLoadedAt: formLoadedAtRef.current,
+        fillTimeMs: Math.round(performance.now() - formLoadedAtRef.current),
       }
       const result = await sendContactForm(payload)
       setSubmitStatus({ type: 'success', text: result.message })
       setValues(initialValues)
       setErrors({})
       setTouched({})
-      formLoadedAtRef.current = Date.now()
+      formLoadedAtRef.current = performance.now()
     } catch (err) {
       setSubmitStatus({ type: 'error', text: err.message })
     } finally {
@@ -121,6 +143,7 @@ export function useContactForm() {
     submitStatus,
     emailSuggestion,
     handleChange,
+    selectPackage,
     handleBlur,
     applyEmailSuggestion,
     handleSubmit,

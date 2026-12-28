@@ -26,7 +26,7 @@ export default function PortfolioSection() {
                 Projekt UI/UX
               </span>
               <span className="bg-[#161b26] border border-gray-800 text-gray-400 text-xs font-mono px-3 py-1.5 rounded-md">
-                HTML / CSS / JS
+                React / JavaScript / Tailwind CSS
               </span>
               <span className="bg-[#161b26] border border-gray-800 text-gray-400 text-xs font-mono px-3 py-1.5 rounded-md">
                 Optymalizacja SEO
