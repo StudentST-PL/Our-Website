@@ -64,7 +64,7 @@ export default function WorkShowcaseSection() {
   const stepOffsets = ['lg:mr-10', 'lg:ml-10', 'lg:mr-10']
 
   return (
-    <section id="realizacjee" className="bg-[#0b0e14] text-white py-24 px-6">
+    <section id="realizacjee" className="bg-[#0b0e14] text-white py-16 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <SectionHeader
             eyebrow="Realizacje"
@@ -78,17 +78,17 @@ export default function WorkShowcaseSection() {
           />
 
           {/* Główna siatka Bento */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* LEWA KOLUMNA */}
-            <div className="lg:col-span-4 flex flex-col gap-10">
+            <div className="lg:col-span-4 grid md:grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-10">
               {servicePillars.map((pillar, index) => (
                 <div
                   key={pillar.id}
                   className={`relative ${stepOffsets[index] || ''}`}
                 >
-                  <div className="bg-[#11151f] border border-gray-800/80 rounded-xl p-5 text-left hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all duration-300">
+                  <div className="h-full bg-[#11151f] border border-gray-800/80 rounded-xl p-5 text-left hover:border-blue-500/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all duration-300">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <p className="text-[11px] font-mono text-blue-500 uppercase tracking-wider">
+                      <p className="text-xs font-mono text-blue-500 uppercase tracking-wider">
                         {pillar.step}
                       </p>
                       <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20">
@@ -99,7 +99,7 @@ export default function WorkShowcaseSection() {
                     <h3 className="text-base font-bold text-white mb-1.5">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-gray-400 leading-relaxed">
+                    <p className="text-sm lg:text-xs text-gray-400 leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>

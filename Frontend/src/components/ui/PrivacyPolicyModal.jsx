@@ -11,22 +11,27 @@ export default function PrivacyPolicyModal({ isOpen, onClose }) {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [isOpen, onClose])
 
   if (!isOpen) return null
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="privacy-modal-title"
     >
       <div
-        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#0f141d] border border-white/10 p-6 sm:p-8 text-gray-300 shadow-[0_0_40px_rgba(37,99,235,0.2)]"
+        className="relative w-full max-w-3xl max-h-[90dvh] sm:max-h-[85dvh] overflow-y-auto rounded-2xl bg-[#0f141d] border border-white/10 p-4 sm:p-8 text-gray-300 shadow-[0_0_40px_rgba(37,99,235,0.2)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Nagłówek dokumentu */}
@@ -43,7 +48,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Zamknij dokument"
-            className="rounded-lg p-2 text-gray-400 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
+            className="shrink-0 w-11 h-11 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -203,11 +208,11 @@ export default function PrivacyPolicyModal({ isOpen, onClose }) {
 
         {/* Stopka modala */}
         <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-4">
-          <span className="text-xs text-gray-500">KGI360Tech • Ochrona Danych Osobowych</span>
+          <span className="text-xs text-gray-400">KGI360Tech • Ochrona Danych Osobowych</span>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors cursor-pointer"
+            className="rounded-xl shrink-0 bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors cursor-pointer"
           >
             Zamknij dokument
           </button>

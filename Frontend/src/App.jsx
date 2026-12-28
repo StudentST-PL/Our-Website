@@ -3,6 +3,7 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import CookieBanner from './components/layout/CookieBanner'
 import HomePage from './pages/HomePage'
+import { navLinks } from './data/navigation'
 import { useCookieConsent } from './hooks/useCookieConsent'
 
 const NAVBAR_OFFSET = 80
@@ -19,6 +20,21 @@ const normalizePath = (pathname) => {
 }
 
 const getSectionId = (path) => PATH_ALIASES[path] ?? path.slice(1)
+
+// Ostatnia sekcja z menu, która minęła górną część ekranu
+const getVisiblePath = () => {
+  const { scrollHeight, clientHeight } = document.documentElement
+  if (window.scrollY > 0 && window.scrollY + clientHeight >= scrollHeight - 2) {
+    return navLinks.at(-1).path
+  }
+
+  const line = NAVBAR_OFFSET + clientHeight * 0.25
+  const visible = navLinks.findLast(({ sectionId }) => {
+    const element = document.getElementById(sectionId)
+    return element && element.getBoundingClientRect().top <= line
+  })
+  return visible?.path ?? '/'
+}
 
 const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
@@ -40,7 +56,8 @@ function App() {
   )
   const frameRef = useRef(null)
 
-  const scrollToPath = useCallback((path, animated = true) => {
+  // elementId pozwala zjechać do konkretnego miejsca w sekcji zamiast na jej początek
+  const scrollToPath = useCallback((path, animated = true, elementId) => {
     if (frameRef.current) {
       cancelAnimationFrame(frameRef.current)
       frameRef.current = null
@@ -50,7 +67,9 @@ function App() {
     let targetPosition = 0
 
     if (targetPath !== '/') {
-      const element = document.getElementById(getSectionId(targetPath))
+      const element = document.getElementById(
+        elementId ?? getSectionId(targetPath)
+      )
       if (!element) return false
 
       targetPosition = Math.max(
@@ -92,7 +111,7 @@ function App() {
     return true
   }, [])
 
-  const handleNavigate = (e, path) => {
+  const handleNavigate = (e, path, elementId) => {
     // Pozwól normalnie otwierać link w nowej karcie (Ctrl+klik / środkowy przycisk)
     if (
       e &&
@@ -115,7 +134,7 @@ function App() {
     }
 
     setActivePath(targetPath)
-    scrollToPath(targetPath, true)
+    scrollToPath(targetPath, true, elementId)
   }
 
   useEffect(() => {
@@ -137,10 +156,28 @@ function App() {
     }
   }, [scrollToPath])
 
+  // Podświetla w menu sekcję, którą użytkownik właśnie ogląda
+  useEffect(() => {
+    let ticking = false
+
+    const handleScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        ticking = false
+        // W trakcie zjazdu po kliknięciu zostaje podświetlony cel
+        if (frameRef.current === null) setActivePath(getVisiblePath())
+      })
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
     <div>
       <Navbar activePath={activePath} onNavigate={handleNavigate} />
-      <HomePage />
+      <HomePage onNavigate={handleNavigate} />
       <Footer onOpenCookieSettings={openSettings} />
       <CookieBanner
         isBannerVisible={isBannerVisible}

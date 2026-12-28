@@ -18,7 +18,7 @@ export default function TechStackBar() {
     <section aria-label="Technologie" className="bg-[#0e121a] border-y border-gray-800/60">
       <section id="realizacje" className="bg-[#0b0e14] text-white py-1 px-6"></section>
       {/* Pasek z przyciskami */}
-      <nav className="relative overflow-hidden py-7 px-6">
+      <nav className="relative overflow-hidden py-4 sm:py-7 px-4 sm:px-6">
         {/* Jeden płynny niebieski pasek krążący dookoła całego stackbara */}
         <svg
           aria-hidden="true"
@@ -40,7 +40,7 @@ export default function TechStackBar() {
           />
         </svg>
 
-        <div className="relative z-10 max-w-5xl mx-auto flex flex-wrap justify-center items-center gap-10 sm:gap-24 md:gap-40 text-gray-400 text-lg sm:text-xl font-medium">
+        <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-3 justify-items-center sm:flex sm:justify-center sm:items-center gap-2 sm:gap-24 md:gap-40 text-gray-400 text-sm sm:text-xl font-medium">
           {TECH_STACK.map((tech) => {
             const isActive = selectedId === tech.id
             return (
@@ -49,21 +49,21 @@ export default function TechStackBar() {
                 type="button"
                 onClick={() => handleToggle(tech.id)}
                 aria-expanded={isActive}
-                className={`relative flex items-center gap-2 transition-colors cursor-pointer ${
+                className={`relative flex items-center gap-1.5 sm:gap-2 min-h-11 lg:pointer-fine:min-h-0 transition-colors cursor-pointer ${
                   isActive ? 'text-white' : 'hover:text-white'
                 }`}
               >
                 <span>{tech.name}</span>
                 <span
                   className={`text-xs transition-transform duration-200 ${
-                    isActive ? `rotate-180 ${tech.accentColor}` : 'text-gray-600'
+                    isActive ? `rotate-180 ${tech.accentColor}` : 'text-gray-400'
                   }`}
                 >
                   ▼
                 </span>
 
                 {isActive && (
-                  <span className="absolute -bottom-2.5 left-0 right-0 h-[2px] rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+                  <span className="absolute -bottom-1 lg:-bottom-2.5 left-0 right-0 h-[2px] rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
                 )}
               </button>
             )
@@ -73,9 +73,9 @@ export default function TechStackBar() {
 
       {/* Rozwijany opis po kliknięciu */}
       {activeTech && (
-        <div className="border-t border-gray-800/60 bg-[#0b0e14] py-8 px-6">
+        <div className="border-t border-gray-800/60 bg-[#0b0e14] py-6 sm:py-8 px-4 sm:px-6">
           <div
-            className={`max-w-3xl mx-auto rounded-2xl bg-[#11151f] border ${activeTech.borderColor} p-6 sm:p-8`}
+            className={`max-w-3xl mx-auto rounded-2xl bg-[#11151f] border ${activeTech.borderColor} p-5 sm:p-8`}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-800">
               <div className="flex flex-wrap items-center gap-3">
@@ -93,7 +93,7 @@ export default function TechStackBar() {
                   type="button"
                   onClick={() => setSelectedId(null)}
                   aria-label="Zamknij opis technologii"
-                  className="rounded-lg px-2 py-1 text-sm text-gray-400 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-lg min-w-11 min-h-11 text-sm text-gray-400 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
                 >
                   ✕
                 </button>

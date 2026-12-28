@@ -2,7 +2,7 @@ export default function SectionHeader({
   eyebrow,
   title,
   description,
-  className = 'mb-16',
+  className = 'mb-10 sm:mb-16',
 }) {
   return (
     <div className={`max-w-2xl mx-auto text-center ${className}`}>

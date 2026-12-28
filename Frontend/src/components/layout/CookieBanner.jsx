@@ -22,9 +22,9 @@ export default function CookieBanner({
         <div
           role="region"
           aria-label={COOKIE_BANNER_COPY.bannerAriaLabel}
-          className="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6"
+          className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-6"
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 rounded-2xl border border-gray-800/80 bg-[#11151f]/95 p-5 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto flex max-h-[calc(100dvh-1.5rem)] max-w-6xl flex-col gap-4 sm:gap-5 overflow-y-auto rounded-2xl border border-gray-800/80 bg-[#11151f]/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <h2 className="text-base font-semibold text-white">
                 {COOKIE_BANNER_COPY.bannerTitle}
@@ -34,7 +34,7 @@ export default function CookieBanner({
               </p>
             </div>
 
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-nowrap">
+            <div className="flex flex-col-reverse gap-2 sm:gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-nowrap">
               <button
                 type="button"
                 onClick={onOpenSettings}
@@ -76,7 +76,7 @@ export default function CookieBanner({
             role="dialog"
             aria-modal="true"
             aria-labelledby="cookie-settings-title"
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-t-2xl border border-gray-800/80 bg-[#12161f] p-5 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-6"
+            className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-t-2xl border border-gray-800/80 bg-[#12161f] p-5 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-6"
           >
             <div className="flex shrink-0 items-start justify-between gap-4">
               <div>
@@ -95,7 +95,7 @@ export default function CookieBanner({
                 type="button"
                 onClick={onCloseSettings}
                 aria-label={COOKIE_BANNER_COPY.closeSettingsAriaLabel}
-                className="cursor-pointer rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-800/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="flex h-11 w-11 shrink-0 items-center justify-center cursor-pointer rounded-lg text-gray-400 transition-colors hover:bg-gray-800/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 <svg
                   className="h-5 w-5"
@@ -113,7 +113,7 @@ export default function CookieBanner({
               </button>
             </div>
 
-            <div className="mt-5 flex min-h-0 flex-col gap-3 overflow-y-auto pr-1">
+            <div className="mt-5 flex shrink-0 flex-col gap-3">
               {COOKIE_CATEGORIES.map((category) => {
                 const isChecked = category.required
                   ? true

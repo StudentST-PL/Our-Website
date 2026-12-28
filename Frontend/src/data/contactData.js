@@ -18,7 +18,7 @@ export const CONTACT_HIGHLIGHTS = [
   {
     id: 'response-time',
     eyebrow: 'Szybka odpowiedź',
-    title: 'Zazwyczaj do 2–4 godzin w dni robocze',
+    title: 'Zazwyczaj w ciągu 24 godzin w dni robocze',
     iconType: 'clock',
   },
   {

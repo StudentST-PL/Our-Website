@@ -1,9 +1,14 @@
-export const navLinks = [
-  { label: 'Strona główna', href: '#hero' },
-  { label: 'Realizacje', href: '#realizacje' },
-  { label: 'Współpraca', href: '#wspolpraca' },
-  { label: 'Pakiety', href: '#pakiety' },
-  { label: 'Kontakt', href: '#kontakt' },
-]
-/*src/data/navigation.js (już masz) — w przyszłości dopiszemy tam tylko path: '/oferta' oraz sectionId: 'oferta' przy każdym linku.*/
+// path — adres w przeglądarce, sectionId — id sekcji, do której zjeżdżamy
+const home = { label: 'Strona główna', path: '/', sectionId: 'hero' }
+const pricing = { label: 'Pakiety', path: '/pakiety', sectionId: 'pakiety' }
+const contact = { label: 'Kontakt', path: '/kontakt', sectionId: 'kontakt' }
 
+export const navLinks = [
+  home,
+  { label: 'Realizacje', path: '/realizacje', sectionId: 'realizacje' },
+  { label: 'Współpraca', path: '/wspolpraca', sectionId: 'wspolpraca' },
+  pricing,
+  contact,
+]
+
+export { home, pricing, contact }
