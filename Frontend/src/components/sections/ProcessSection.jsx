@@ -5,7 +5,7 @@ export default function ProcessSection() {
   return (
     <section
       id="jak-dzialamy"
-      className="text-white py-16 sm:py-24 px-4 sm:px-6 border-t border-gray-800/60"
+      className="text-white py-16 sm:py-24 px-4 sm:px-6"
     >
       <section id="wspolpraca" className="text-white py-1 px-6"></section>
       <div className="max-w-6xl mx-auto">
