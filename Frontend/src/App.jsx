@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Navbar from './components/layout/Navbar'
+import LayeredWavesBackground from './components/background/LayeredWavesBackground'
 import Footer from './components/layout/Footer'
 import CookieBanner from './components/layout/CookieBanner'
 import HomePage from './pages/HomePage'
@@ -175,7 +176,8 @@ function App() {
   }, [])
 
   return (
-    <div>
+    <div style={{ position: 'relative', zIndex: 0 }}>
+      <LayeredWavesBackground />
       <Navbar activePath={activePath} onNavigate={handleNavigate} />
       <HomePage onNavigate={handleNavigate} />
       <Footer onOpenCookieSettings={openSettings} />

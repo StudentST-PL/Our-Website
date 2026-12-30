@@ -1,6 +1,6 @@
 /**
- * Główna sekcja formularza kontaktowego łącząca panel informacyjny z interaktywnym formularzem wyceny.
- * Obsługuje wybór pakietu w formie kafelków, pola z walidacją błędów, pułapkę honeypot oraz zgodę RODO.
+- Główna sekcja formularza kontaktowego łącząca panel informacyjny z interaktywnym formularzem wyceny.
+- Obsługuje wybór pakietu w formie kafelków, pola z walidacją błędów, pułapkę honeypot oraz zgodę RODO.
  */
 
 import Button from '../ui/Button'
@@ -30,7 +30,7 @@ export default function ContactSection({ contactForm }) {
     }`
 
   return (
-    <section id="kontakt" className="relative overflow-hidden bg-[#0b0e14] text-white py-16 sm:py-24 px-4 sm:px-6">
+    <section id="kontakt" className="relative overflow-hidden text-white py-16 sm:py-24 px-4 sm:px-6">
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto">

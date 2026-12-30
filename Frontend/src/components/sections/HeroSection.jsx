@@ -10,7 +10,7 @@ export default function HeroSection({ onNavigate }) {
   return (
     <section
       id="hero"
-      className="min-h-screen bg-[#0b0e14] text-white pt-28 sm:pt-30 pb-12 sm:pb-16 px-4 sm:px-6 overflow-x-hidden"
+      className="min-h-screen text-white pt-28 sm:pt-30 pb-12 sm:pb-16 px-4 sm:px-6 overflow-x-hidden"
     >
       <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
         <h1 className="text-white text-[clamp(1.5rem,8vw,1.875rem)] sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 sm:mb-6">

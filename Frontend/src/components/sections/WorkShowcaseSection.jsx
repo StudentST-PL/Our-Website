@@ -64,7 +64,7 @@ export default function WorkShowcaseSection() {
   const stepOffsets = ['lg:mr-10', 'lg:ml-10', 'lg:mr-10']
 
   return (
-    <section id="realizacjee" className="bg-[#0b0e14] text-white py-16 sm:py-24 px-4 sm:px-6">
+    <section id="realizacjee" className="text-white py-16 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <SectionHeader
             eyebrow="Realizacje"
