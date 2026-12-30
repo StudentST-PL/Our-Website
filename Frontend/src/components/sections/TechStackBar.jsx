@@ -15,8 +15,8 @@ export default function TechStackBar() {
   }
 
   return (
-    <section aria-label="Technologie" className="bg-[#0e121a] border-y border-gray-800/60">
-      <section id="realizacje" className="bg-[#0b0e14] text-white py-1 px-6"></section>
+    <section aria-label="Technologie" className="bg-[#0b0e14]/70 backdrop-blur-md border-y border-gray-800/60">
+      <section id="realizacje" className="text-white py-1 px-6"></section>
       {/* Pasek z przyciskami */}
       <nav className="relative overflow-hidden py-4 sm:py-7 px-4 sm:px-6">
         {/* Jeden płynny niebieski pasek krążący dookoła całego stackbara */}
@@ -73,7 +73,7 @@ export default function TechStackBar() {
 
       {/* Rozwijany opis po kliknięciu */}
       {activeTech && (
-        <div className="border-t border-gray-800/60 bg-[#0b0e14] py-6 sm:py-8 px-4 sm:px-6">
+        <div className="border-t border-gray-800/60 py-6 sm:py-8 px-4 sm:px-6">
           <div
             className={`max-w-3xl mx-auto rounded-2xl bg-[#11151f] border ${activeTech.borderColor} p-5 sm:p-8`}
           >

@@ -3,7 +3,7 @@ import SectionHeader from '../ui/SectionHeader'
 
 export default function PortfolioSection() {
   return (
-    <section className="bg-[#0b0e14] text-white py-24 px-6">
+    <section className="text-white py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="PORTFOLIO"

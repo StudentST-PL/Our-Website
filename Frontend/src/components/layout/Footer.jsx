@@ -10,6 +10,11 @@ import { COOKIE_BANNER_COPY } from '../../data/cookieConsent'
 export default function Footer({ onOpenCookieSettings }) {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false)
 
+  const handleOpenCookiesFromPrivacy = () => {
+    setIsPrivacyOpen(false)
+    onOpenCookieSettings?.()
+  }
+
   return (
     <>
       <style>{`
@@ -29,7 +34,7 @@ export default function Footer({ onOpenCookieSettings }) {
         }
       `}</style>
 
-      <footer className="relative bg-[#0b0e14] border-t border-gray-800/80 py-8 px-4 sm:px-6 overflow-hidden">
+      <footer className="relative bg-[#0b0e14]/70 backdrop-blur-md border-t border-gray-800/80 py-8 px-4 sm:px-6 overflow-hidden">
         {/* Animowana niebieska linijka odbijająca się od lewej do prawej */}
         <div
           className="pointer-events-none absolute top-0 w-[320px] h-[1px] bg-gradient-to-r from-transparent via-blue-500/80 to-transparent shadow-[0_0_8px_rgba(59,130,246,0.6)] animate-footer-glow"
@@ -74,6 +79,7 @@ export default function Footer({ onOpenCookieSettings }) {
       <PrivacyPolicyModal
         isOpen={isPrivacyOpen}
         onClose={() => setIsPrivacyOpen(false)}
+        onOpenCookieSettings={handleOpenCookiesFromPrivacy}
       />
     </>
   )

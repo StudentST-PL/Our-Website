@@ -4,7 +4,7 @@ import SectionHeader from '../ui/SectionHeader'
 
 export default function PricingSection({ onSelectPackage }) {
   return (
-    <section id="pakiety" className="bg-[#0b0e14] text-white py-1 px-4 sm:px-6">
+    <section id="pakiety" className="text-white py-1 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           eyebrow="Cennik"
